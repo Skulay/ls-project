@@ -1,0 +1,6 @@
+# fichiers objets et bibliotheques compilees
+*.o
+*.a
+
+# executable
+ft_ls
