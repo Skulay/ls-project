@@ -10,6 +10,7 @@ SRC = main.c \
 	file.c \
 	error.c \
 	utils.c \
+	dir.c \
 	opts.c
 
 OBJ = $(SRC:.c=.o)

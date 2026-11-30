@@ -49,8 +49,13 @@ int		parse_opts(int ac, char **av, t_opts *opts);
 
 // error
 void	invalid_opt(char c);
+void	err_access(char *name);
+void	err_open_dir(char *path);
 
 // utils
 char	*join_path(char *dir, char *name);
+
+// dir
+int		list_dir(char *path, t_opts *opts);
 
 #endif

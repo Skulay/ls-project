@@ -28,6 +28,7 @@ int     main(int ac, char **av)
 		t_opts	opts;
 		char	**ops;
 		int		n;
+		int		status;
 
 		opts = new_opts();
 		if (parse_opts(ac, av, &opts) == -1)
@@ -36,8 +37,12 @@ int     main(int ac, char **av)
 		if (!ops)
 			return (2);
 		n = get_operands(ac, av, ops);
-		for (int i = 0; i < n; i++)                  // PROVISOIRE pour verif
-			ft_printf("operande : %s\n", ops[i]);
+		status = 0;
+		for (int i = 0; i < n; i++)
+		{
+			if (list_dir(ops[i], &opts) == -1)
+				status = 2;
+		}
 		free(ops);
-		return (0);
+		return (status);
 }
