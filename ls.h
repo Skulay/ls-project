@@ -50,4 +50,7 @@ int		parse_opts(int ac, char **av, t_opts *opts);
 // error
 void	invalid_opt(char c);
 
+// utils
+char	*join_path(char *dir, char *name);
+
 #endif

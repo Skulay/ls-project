@@ -1,0 +1,19 @@
+#include "ls.h"
+
+char *join_path(char *dir, char *name)
+{
+	size_t	len;
+	size_t	dlen;
+	char	*res;
+
+	dlen = ft_strlen(dir);
+	len = dlen + ft_strlen(name) + 2;
+	res = malloc(sizeof(char) * len);
+	if (!res)
+		return (NULL);
+	ft_strlcpy(res, dir, len);
+	if (dlen > 0 && dir[dlen - 1] != '/')
+		ft_strlcat(res, "/", len);
+	ft_strlcat(res, name, len);
+	return (res);
+}

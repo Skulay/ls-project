@@ -6,9 +6,10 @@ RM      = rm -f
 LIBFT_DIR = libft
 LIBFT     = $(LIBFT_DIR)/libft.a
 
-SRC = ls.c \
+SRC = main.c \
 	file.c \
 	error.c \
+	utils.c \
 	opts.c
 
 OBJ = $(SRC:.c=.o)
