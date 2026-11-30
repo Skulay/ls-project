@@ -43,5 +43,11 @@ void	files_sort(t_files *v, t_opts *opts);
 
 //opts
 t_opts	new_opts(void);
+int		is_opt(char *arg);
+int		set_opt(char c, t_opts *opts);
+int		parse_opts(int ac, char **av, t_opts *opts);
+
+// error
+void	invalid_opt(char c);
 
 #endif

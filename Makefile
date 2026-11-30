@@ -8,6 +8,7 @@ LIBFT     = $(LIBFT_DIR)/libft.a
 
 SRC = ls.c \
 	file.c \
+	error.c \
 	opts.c
 
 OBJ = $(SRC:.c=.o)
