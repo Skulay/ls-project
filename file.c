@@ -8,7 +8,7 @@ void	files_init(t_files *v)
 	v->len = 0;
 	v->cap = 0;
 }
-int     files_push(t_files *v, t_file f)
+int		files_push(t_files *v, t_file f)
 {
 	size_t	new_cap;
 	t_file *tmp;
@@ -32,7 +32,7 @@ int     files_push(t_files *v, t_file f)
 	return (0);
 }
 
-void    files_free(t_files *v)
+void	files_free(t_files *v)
 {
 	if (!v)
 		return ;
@@ -48,4 +48,16 @@ void    files_free(t_files *v)
 	v->cap = 0;
 }
 
-void    files_sort(t_files *v, t_opts *opts);     // qsort avec le bon comparateur
+static int	qsort_comp(const void *a, const void *b)
+{
+	return (ft_strcmp(((const t_file *)a)->name, ((const t_file *)b)->name));
+}
+
+void	files_sort(t_files *v, t_opts *opts)
+{
+	(void)opts;
+
+	if (v->len < 2)
+		return ;
+	qsort(v->data, v->len, sizeof(t_file), qsort_comp);
+}
