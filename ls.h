@@ -40,6 +40,7 @@ void	files_init(t_files *v);
 int		files_push(t_files *v, t_file f);
 void	files_free(t_files *v);
 void	files_sort(t_files *v, t_opts *opts);
+void	files_print(t_files *v, int rev);
 
 //opts
 t_opts	new_opts(void);

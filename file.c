@@ -48,6 +48,30 @@ void	files_free(t_files *v)
 	v->cap = 0;
 }
 
+void	files_print(t_files *v, int rev)
+{
+	size_t	i;
+
+	if (rev)
+	{
+		i = v->len;
+		while (i > 0)
+		{
+			i--;
+			ft_printf("%s\n", v->data[i].name);
+		}
+	}
+	else
+	{
+		i = 0;
+		while (i < v->len)
+		{
+			ft_printf("%s\n", v->data[i].name);
+			i++;
+		}
+	}
+}
+
 static int	qsort_comp_time(const void *a, const void *b)
 {
 	const t_file	*fa = (const t_file *)a;
@@ -67,8 +91,6 @@ static int	qsort_comp(const void *a, const void *b)
 
 void	files_sort(t_files *v, t_opts *opts)
 {
-	(void)opts;
-
 	if (v->len < 2)
 		return ;
 	if (opts->t)
