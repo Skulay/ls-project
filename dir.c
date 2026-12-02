@@ -58,8 +58,12 @@ int	list_dir(char *path, t_opts *opts)
 	}
 	closedir(dir);
 	files_sort(&v, opts);
-	for (size_t i = 0; i < v.len; i++)
-		ft_printf("%s\n", v.data[i].name);
+	if (opts->r)
+		for (size_t i = v.len - 1; i > 0; i--)
+			ft_printf("%s\n", v.data[i].name);
+	else
+		for (size_t i = 0; i < v.len; i++)
+			ft_printf("%s\n", v.data[i].name);
 	files_free(&v);
 	return (0);
 }
