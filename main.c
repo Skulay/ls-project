@@ -40,7 +40,7 @@ int     main(int ac, char **av)
 		status = 0;
 		for (int i = 0; i < n; i++)
 		{
-			if (list_dir(ops[i], &opts) == -1)
+			if (list_dir(ops[i], &opts, i == 0) == -1)
 				status = 2;
 		}
 		free(ops);

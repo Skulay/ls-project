@@ -57,6 +57,6 @@ void	err_open_dir(char *path);
 char	*join_path(char *dir, char *name);
 
 // dir
-int		list_dir(char *path, t_opts *opts);
+int		list_dir(char *path, t_opts *opts, int first);
 
 #endif
