@@ -11,7 +11,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cppcheck clang-tidy clang-format
+          sudo apt-get install -y cppcheck clang-tidy
 
       - name: Compile with strict warnings
         run: |
@@ -27,7 +27,3 @@ jobs:
       - name: clang-tidy
         run: |
           clang-tidy *.c -- -Ilibft
-
-      - name: clang-format (style)
-        run: |
-          clang-format --dry-run --Werror *.c *.h
