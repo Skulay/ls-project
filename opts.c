@@ -26,7 +26,7 @@ int	set_opt(char c, t_opts *opts)
 	return (0);
 }
 
-int	is_opt(char *arg)
+int	is_opt(const char *arg)
 {
 	if (arg[0] != '-')
 		return (0);

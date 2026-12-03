@@ -39,12 +39,12 @@ typedef struct s_files
 void	files_init(t_files *v);
 int		files_push(t_files *v, t_file f);
 void	files_free(t_files *v);
-void	files_sort(t_files *v, t_opts *opts);
+void	files_sort(t_files *v, const t_opts *opts);
 void	files_print(t_files *v, int rev);
 
 //opts
 t_opts	new_opts(void);
-int		is_opt(char *arg);
+int		is_opt(const char *arg);
 int		set_opt(char c, t_opts *opts);
 int		parse_opts(int ac, char **av, t_opts *opts);
 
@@ -54,7 +54,7 @@ void	err_access(char *name);
 void	err_open_dir(char *path);
 
 // utils
-char	*join_path(char *dir, char *name);
+char	*join_path(const char *dir, const char *name);
 
 // dir
 int		list_dir(char *path, t_opts *opts, int first);

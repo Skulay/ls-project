@@ -1,6 +1,6 @@
 #include "ls.h"
 
-static int	add_entry_file(t_files *v, char *dir, char *name)
+static int	add_entry_file(t_files *v, const char *dir, const char *name)
 {
 	t_file f;
 
@@ -50,7 +50,7 @@ static void files_recurse(t_files *v, t_opts *opts)
 int	list_dir(char *path, t_opts *opts, int first)
 {
 	DIR				*dir;
-	struct dirent	*entry;
+	const struct dirent	*entry;
 	t_files			v;
 
 	dir = opendir(path);

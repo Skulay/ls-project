@@ -10,13 +10,14 @@ void	files_init(t_files *v)
 }
 int		files_push(t_files *v, t_file f)
 {
-	size_t	new_cap;
 	t_file *tmp;
 
 	if (!v)
 		return (-1);
 	if (v->len == v->cap)
 	{
+		size_t	new_cap;
+
 		if (v->cap == 0)
 			new_cap = 16;
 		else
@@ -89,7 +90,7 @@ static int	qsort_comp(const void *a, const void *b)
 	return (ft_strcmp(((const t_file *)a)->name, ((const t_file *)b)->name));
 }
 
-void	files_sort(t_files *v, t_opts *opts)
+void	files_sort(t_files *v, const t_opts *opts)
 {
 	if (v->len < 2)
 		return ;

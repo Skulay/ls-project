@@ -1,6 +1,6 @@
 #include "ls.h"
 
-char *join_path(char *dir, char *name)
+char *join_path(const char *dir, const char *name)
 {
 	size_t	len;
 	size_t	dlen;
