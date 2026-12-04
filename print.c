@@ -1,0 +1,83 @@
+#include "ls.h"
+
+static size_t	num_len(unsigned long n)
+{
+	size_t	len;
+
+	len = 1;
+	while (n >= 10)
+	{
+		n /= 10;
+		len++;
+	}
+	return (len);
+}
+
+static size_t	id_len(const char *name, unsigned long id)
+{
+	if (name)
+		return (ft_strlen(name));
+	return (num_len(id));
+}
+
+static void	max_update(size_t *max, size_t len)
+{
+	if (len > *max)
+		*max = len;
+}
+
+void	compute_widths(const t_files *v, t_widths *w)
+{
+	const struct passwd	*pw;
+	const struct group	*gr;
+	size_t				i;
+
+	ft_bzero(w, sizeof(t_widths));
+	i = 0;
+	while (i < v->len)
+	{
+		pw = getpwuid(v->data[i].st.st_uid);
+		gr = getgrgid(v->data[i].st.st_gid);
+		max_update(&w->nlink, num_len(v->data[i].st.st_nlink));
+		max_update(&w->size, num_len(v->data[i].st.st_size));
+		max_update(&w->user, id_len(pw ? pw->pw_name : NULL, v->data[i].st.st_uid));
+		max_update(&w->group, id_len(gr ? gr->gr_name : NULL, v->data[i].st.st_gid));
+		i++;
+	}
+}
+
+static void	print_grp_user(const t_file *f, const t_widths *w)
+{
+	const struct passwd	*pw;
+	const struct group	*gr;
+
+	pw = getpwuid(f->st.st_uid);
+	gr = getgrgid(f->st.st_gid);
+	if (pw)
+		printf("%-*s ", (int)w->user, pw->pw_name);
+	else
+		printf("%-*u ", (int)w->user, f->st.st_uid);
+	if (gr)
+		printf("%-*s ", (int)w->group, gr->gr_name);
+	else
+		printf("%-*u ", (int)w->group, f->st.st_gid);
+}
+
+static void	print_long(const t_file *f, const t_widths *w)
+{
+	char	perms[10];
+
+	get_perms(f->st.st_mode, perms);
+	printf("%c%s %*lu ", get_file_type(f->st.st_mode), perms,
+		(int)w->nlink, (unsigned long)f->st.st_nlink);
+	print_grp_user(f, w);
+	printf("%*lu %s\n", (int)w->size, (unsigned long)f->st.st_size, f->name);
+}
+
+void	print_one(const t_file *f, const t_opts *opts, const t_widths *w)
+{
+	if (opts->l)
+		print_long(f, w);
+	else
+		printf("%s\n", f->name);
+}

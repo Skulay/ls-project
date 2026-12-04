@@ -11,6 +11,7 @@ SRC = main.c \
 	error.c \
 	utils.c \
 	dir.c \
+	print.c \
 	opts.c
 
 OBJ = $(SRC:.c=.o)

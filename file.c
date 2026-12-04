@@ -50,47 +50,23 @@ void	files_free(t_files *v)
 	v->cap = 0;
 }
 
-void	files_print_lopts(t_files *v)
+void	files_print(t_files *v, const t_opts *opts)
 {
-	char	perms[10];
 	size_t		i;
+	size_t		idx;
+	t_widths	w;
 
+	if (opts->l)
+		compute_widths(v, &w);
 	i = 0;
 	while (i < v->len)
 	{
-		ft_printf("%c", get_file_type(v->data[i].st.st_mode));
-		get_perms(v->data[i].st.st_mode, perms);
-		ft_printf("%s \n", perms);
-		i++;
-	}
-}
-
-void	files_print(t_files *v, const t_opts *opts)
-{
-	size_t	i;
-
-	if (opts->l)
-		files_print_lopts(v);
-	else
-	{
 		if (opts->r)
-		{
-			i = v->len;
-			while (i > 0)
-			{
-				i--;
-				ft_printf("%s\n", v->data[i].name);
-			}
-		}
+			idx = v->len - 1 - i;
 		else
-		{
-			i = 0;
-			while (i < v->len)
-			{
-				ft_printf("%s\n", v->data[i].name);
-				i++;
-			}
-		}
+			idx = i;
+		print_one(&v->data[idx], opts, &w);
+		i++;
 	}
 }
 

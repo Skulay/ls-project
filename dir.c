@@ -62,8 +62,8 @@ int	list_dir(char *path, t_opts *opts, int first)
 	if (opts->R)
 	{
 		if (!first)
-			ft_printf("\n");
-		ft_printf("%s:\n", path);
+			printf("\n");
+		printf("%s:\n", path);
 	}
 	files_init(&v);
 	entry = readdir(dir);

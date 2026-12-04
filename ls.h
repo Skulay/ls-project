@@ -12,6 +12,14 @@
 #include <string.h>
 #include "libft/libft.h"
 
+typedef struct s_widths
+{
+	size_t	nlink;
+	size_t	user;
+	size_t	group;
+	size_t	size;
+}	t_widths;
+
 typedef struct s_opts
 {
 	int	l;
@@ -59,6 +67,10 @@ int		qsort_comp_time(const void *a, const void *b);
 int		qsort_comp(const void *a, const void *b);
 void	get_perms(mode_t mode, char *out);
 char	get_file_type(mode_t mode);
+
+//print
+void	print_one(const t_file *f, const t_opts *opts, const t_widths *w);
+void	compute_widths(const t_files *v, t_widths *w);
 
 // dir
 int		list_dir(char *path, t_opts *opts, int first);
