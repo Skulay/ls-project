@@ -40,7 +40,7 @@ void	files_init(t_files *v);
 int		files_push(t_files *v, t_file f);
 void	files_free(t_files *v);
 void	files_sort(t_files *v, const t_opts *opts);
-void	files_print(t_files *v, int rev);
+void	files_print(t_files *v, const t_opts *opts);
 
 //opts
 t_opts	new_opts(void);
@@ -55,6 +55,10 @@ void	err_open_dir(char *path);
 
 // utils
 char	*join_path(const char *dir, const char *name);
+int		qsort_comp_time(const void *a, const void *b);
+int		qsort_comp(const void *a, const void *b);
+void	get_perms(mode_t mode, char *out);
+char	get_file_type(mode_t mode);
 
 // dir
 int		list_dir(char *path, t_opts *opts, int first);

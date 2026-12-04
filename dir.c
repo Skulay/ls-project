@@ -82,7 +82,7 @@ int	list_dir(char *path, t_opts *opts, int first)
 	}
 	closedir(dir);
 	files_sort(&v, opts);
-	files_print(&v, opts->r);
+	files_print(&v, opts);
 	if (opts->R)
 		files_recurse(&v, opts);
 	files_free(&v);

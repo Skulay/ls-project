@@ -8,6 +8,7 @@ void	files_init(t_files *v)
 	v->len = 0;
 	v->cap = 0;
 }
+
 int		files_push(t_files *v, t_file f)
 {
 	t_file *tmp;
@@ -49,45 +50,48 @@ void	files_free(t_files *v)
 	v->cap = 0;
 }
 
-void	files_print(t_files *v, int rev)
+void	files_print_lopts(t_files *v)
+{
+	char	perms[10];
+	size_t		i;
+
+	i = 0;
+	while (i < v->len)
+	{
+		ft_printf("%c", get_file_type(v->data[i].st.st_mode));
+		get_perms(v->data[i].st.st_mode, perms);
+		ft_printf("%s \n", perms);
+		i++;
+	}
+}
+
+void	files_print(t_files *v, const t_opts *opts)
 {
 	size_t	i;
 
-	if (rev)
-	{
-		i = v->len;
-		while (i > 0)
-		{
-			i--;
-			ft_printf("%s\n", v->data[i].name);
-		}
-	}
+	if (opts->l)
+		files_print_lopts(v);
 	else
 	{
-		i = 0;
-		while (i < v->len)
+		if (opts->r)
 		{
-			ft_printf("%s\n", v->data[i].name);
-			i++;
+			i = v->len;
+			while (i > 0)
+			{
+				i--;
+				ft_printf("%s\n", v->data[i].name);
+			}
+		}
+		else
+		{
+			i = 0;
+			while (i < v->len)
+			{
+				ft_printf("%s\n", v->data[i].name);
+				i++;
+			}
 		}
 	}
-}
-
-static int	qsort_comp_time(const void *a, const void *b)
-{
-	const t_file	*fa = (const t_file *)a;
-	const t_file	*fb = (const t_file *)b;
-
-	if (fa->st.st_mtim.tv_sec != fb->st.st_mtim.tv_sec)
-		return (fb->st.st_mtim.tv_sec > fa->st.st_mtim.tv_sec ? 1 : -1);
-	if (fa->st.st_mtim.tv_nsec != fb->st.st_mtim.tv_nsec)
-		return (fb->st.st_mtim.tv_nsec > fa->st.st_mtim.tv_nsec ? 1 : -1);
-	return (ft_strcmp(fa->name, fb->name));
-}
-
-static int	qsort_comp(const void *a, const void *b)
-{
-	return (ft_strcmp(((const t_file *)a)->name, ((const t_file *)b)->name));
 }
 
 void	files_sort(t_files *v, const t_opts *opts)
@@ -99,3 +103,4 @@ void	files_sort(t_files *v, const t_opts *opts)
 	else
 		qsort(v->data, v->len, sizeof(t_file), qsort_comp);
 }
+
