@@ -46,6 +46,19 @@ void	compute_widths(const t_files *v, t_widths *w)
 	}
 }
 
+static void	print_date(const struct timespec *ts)
+{
+	time_t	now;
+	char	*s;
+
+	now = time(NULL);
+	s = ctime(&ts->tv_sec);
+	if (now - ts->tv_sec > 15778476 || ts->tv_sec > now)
+		printf("%.6s  %.4s ", s + 4, s + 20);
+	else
+		printf("%.6s %.5s ", s + 4, s + 11);
+}
+
 static void	print_grp_user(const t_file *f, const t_widths *w)
 {
 	const struct passwd	*pw;
@@ -68,10 +81,11 @@ static void	print_long(const t_file *f, const t_widths *w)
 	char	perms[10];
 
 	get_perms(f->st.st_mode, perms);
-	printf("%c%s %*lu ", get_file_type(f->st.st_mode), perms,
-		(int)w->nlink, (unsigned long)f->st.st_nlink);
+	printf("%c%s %*lu ", get_file_type(f->st.st_mode), perms, (int)w->nlink, (unsigned long)f->st.st_nlink);
 	print_grp_user(f, w);
-	printf("%*lu %s\n", (int)w->size, (unsigned long)f->st.st_size, f->name);
+	printf("%*lu ", (int)w->size, (unsigned long)f->st.st_size);
+	print_date(&f->st.st_mtim);
+	printf("%s\n", f->name);
 }
 
 void	print_one(const t_file *f, const t_opts *opts, const t_widths *w)
