@@ -89,6 +89,8 @@ int	list_dir(char *path, t_opts *opts, int first)
 	}
 	closedir(dir);
 	files_sort(&v, opts);
+	if (opts->l)
+		printf("total %lu\n", files_total(&v));
 	files_print(&v, opts);
 	status = 0;
 	if (opts->R)

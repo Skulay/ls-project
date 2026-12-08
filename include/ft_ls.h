@@ -58,6 +58,7 @@ void	print_one(const t_file *f, const t_opts *opts, const t_widths *w);
 // long.c
 void	compute_widths(const t_files *v, t_widths *w);
 void	print_long(const t_file *f, const t_widths *w);
+unsigned long	files_total(const t_files *v);
 
 // opts.c
 t_opts	new_opts(void);

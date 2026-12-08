@@ -123,3 +123,18 @@ void	print_long(const t_file *f, const t_widths *w)
 	print_date(&f->st.st_mtim);
 	printf("%s\n", f->name);
 }
+
+unsigned long	files_total(const t_files *v)
+{
+	unsigned long	blocks;
+	size_t			i;
+
+	blocks = 0;
+	i = 0;
+	while (i < v->len)
+	{
+		blocks += (unsigned long)v->data[i].st.st_blocks;
+		i++;
+	}
+	return ((blocks + 1) / 2);
+}
