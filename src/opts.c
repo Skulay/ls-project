@@ -1,4 +1,4 @@
-#include "ls.h"
+#include "ft_ls.h"
 
 t_opts	new_opts(void)
 {

@@ -1,4 +1,4 @@
-#include "ls.h"
+#include "ft_ls.h"
 
 static int	add_entry_file(t_files *v, const char *dir, const char *name)
 {

@@ -1,4 +1,4 @@
-#include "ls.h"
+#include "ft_ls.h"
 
 void	invalid_opt(char c)
 {

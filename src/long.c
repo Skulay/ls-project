@@ -1,4 +1,4 @@
-#include "ls.h"
+#include "ft_ls.h"
 
 static size_t	num_len(unsigned long n)
 {
@@ -76,7 +76,43 @@ static void	print_grp_user(const t_file *f, const t_widths *w)
 		printf("%-*u ", (int)w->group, f->st.st_gid);
 }
 
-static void	print_long(const t_file *f, const t_widths *w)
+static char	perm_char(mode_t mode, mode_t mask, char c)
+{
+	if (mode & mask)
+		return (c);
+	return ('-');
+}
+
+static void	get_perms(mode_t mode, char *out)
+{
+	out[0] = perm_char(mode, S_IRUSR, 'r');
+	out[1] = perm_char(mode, S_IWUSR, 'w');
+	out[2] = perm_char(mode, S_IXUSR, 'x');
+	out[3] = perm_char(mode, S_IRGRP, 'r');
+	out[4] = perm_char(mode, S_IWGRP, 'w');
+	out[5] = perm_char(mode, S_IXGRP, 'x');
+	out[6] = perm_char(mode, S_IROTH, 'r');
+	out[7] = perm_char(mode, S_IWOTH, 'w');
+	out[8] = perm_char(mode, S_IXOTH, 'x');
+	out[9] = '\0';
+}
+
+static char	get_file_type(mode_t mode)
+{
+	switch (mode & S_IFMT)
+	{
+		case S_IFREG: return ('-');
+		case S_IFDIR: return ('d');
+		case S_IFLNK: return ('l');
+		case S_IFCHR: return ('c');
+		case S_IFBLK: return ('b');
+		case S_IFIFO: return ('p');
+		case S_IFSOCK: return ('s');
+		default: return ('?');
+	}
+}
+
+void	print_long(const t_file *f, const t_widths *w)
 {
 	char	perms[10];
 
@@ -86,12 +122,4 @@ static void	print_long(const t_file *f, const t_widths *w)
 	printf("%*lu ", (int)w->size, (unsigned long)f->st.st_size);
 	print_date(&f->st.st_mtim);
 	printf("%s\n", f->name);
-}
-
-void	print_one(const t_file *f, const t_opts *opts, const t_widths *w)
-{
-	if (opts->l)
-		print_long(f, w);
-	else
-		printf("%s\n", f->name);
 }

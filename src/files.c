@@ -1,4 +1,4 @@
-#include "ls.h"
+#include "ft_ls.h"
 
 void	files_init(t_files *v)
 {
@@ -49,34 +49,3 @@ void	files_free(t_files *v)
 	v->len = 0;
 	v->cap = 0;
 }
-
-void	files_print(t_files *v, const t_opts *opts)
-{
-	size_t		i;
-	size_t		idx;
-	t_widths	w;
-
-	if (opts->l)
-		compute_widths(v, &w);
-	i = 0;
-	while (i < v->len)
-	{
-		if (opts->r)
-			idx = v->len - 1 - i;
-		else
-			idx = i;
-		print_one(&v->data[idx], opts, &w);
-		i++;
-	}
-}
-
-void	files_sort(t_files *v, const t_opts *opts)
-{
-	if (v->len < 2)
-		return ;
-	if (opts->t)
-		qsort(v->data, v->len, sizeof(t_file), qsort_comp_time);
-	else
-		qsort(v->data, v->len, sizeof(t_file), qsort_comp);
-}
-
