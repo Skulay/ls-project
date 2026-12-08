@@ -29,6 +29,7 @@ int     main(int ac, char **av)
 		char	**ops;
 		int		n;
 		int		status;
+		int		ret;
 
 		opts = new_opts();
 		if (parse_opts(ac, av, &opts) == -1)
@@ -40,8 +41,11 @@ int     main(int ac, char **av)
 		status = 0;
 		for (int i = 0; i < n; i++)
 		{
-			if (list_dir(ops[i], &opts, i == 0) == -1)
+			ret = list_dir(ops[i], &opts, i == 0);
+			if (ret == -1)
 				status = 2;
+			else if (ret == 1 && status == 0)
+				status = 1;
 		}
 		free(ops);
 		return (status);

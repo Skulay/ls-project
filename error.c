@@ -13,6 +13,7 @@ void	err_access(char *name)
 	int	code;
 
 	code = errno;
+	fflush(stdout);
 	ft_putstr_fd("ft_ls: cannot access '", 2);
 	ft_putstr_fd(name, 2);
 	ft_putstr_fd("': ", 2);
@@ -24,6 +25,7 @@ void	err_open_dir(char *path)
 	int	code;
 
 	code = errno;
+	fflush(stdout);
 	ft_putstr_fd("ft_ls: cannot open directory '", 2);
 	ft_putstr_fd(path, 2);
 	ft_putstr_fd("': ", 2);
