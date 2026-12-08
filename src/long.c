@@ -83,17 +83,30 @@ static char	perm_char(mode_t mode, mode_t mask, char c)
 	return ('-');
 }
 
+static char	special_char(mode_t mode, mode_t x_mask, mode_t special_mask, char c)
+{
+	if (mode & special_mask)
+	{
+		if (mode & x_mask)
+			return (c);
+		return (ft_toupper(c));
+	}
+	if (mode & x_mask)
+		return ('x');
+	return ('-');
+}
+
 static void	get_perms(mode_t mode, char *out)
 {
 	out[0] = perm_char(mode, S_IRUSR, 'r');
 	out[1] = perm_char(mode, S_IWUSR, 'w');
-	out[2] = perm_char(mode, S_IXUSR, 'x');
+	out[2] = special_char(mode, S_IXUSR, S_ISUID, 's');
 	out[3] = perm_char(mode, S_IRGRP, 'r');
 	out[4] = perm_char(mode, S_IWGRP, 'w');
-	out[5] = perm_char(mode, S_IXGRP, 'x');
+	out[5] = special_char(mode, S_IXGRP, S_ISGID, 's');
 	out[6] = perm_char(mode, S_IROTH, 'r');
 	out[7] = perm_char(mode, S_IWOTH, 'w');
-	out[8] = perm_char(mode, S_IXOTH, 'x');
+	out[8] = special_char(mode, S_IXOTH, S_ISVTX, 't');
 	out[9] = '\0';
 }
 
