@@ -112,6 +112,20 @@ static char	get_file_type(mode_t mode)
 	}
 }
 
+static void if_link(const t_file *f)
+{
+	char	buf[PATH_MAX + 1];
+	ssize_t	len;
+
+	if (!S_ISLNK(f->st.st_mode))
+		return ;
+	len = readlink(f->path, buf, PATH_MAX);
+	if (len == -1)
+		return ;
+	buf[len] = '\0';
+	printf(" -> %s", buf);
+}
+
 void	print_long(const t_file *f, const t_widths *w)
 {
 	char	perms[10];
@@ -121,7 +135,9 @@ void	print_long(const t_file *f, const t_widths *w)
 	print_grp_user(f, w);
 	printf("%*lu ", (int)w->size, (unsigned long)f->st.st_size);
 	print_date(&f->st.st_mtim);
-	printf("%s\n", f->name);
+	printf("%s", f->name);
+	if_link(f);
+	printf("\n");
 }
 
 unsigned long	files_total(const t_files *v)

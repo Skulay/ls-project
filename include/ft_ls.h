@@ -10,6 +10,7 @@
 #include <time.h>
 #include <errno.h>
 #include <string.h>
+#include <limits.h>
 #include "libft.h"
 
 typedef struct s_widths
