@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   dir.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: alehamad <alehamad@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 01:11:03 by alehamad          #+#    #+#             */
+/*   Updated: 2026/12/11 01:11:03 by alehamad         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_ls.h"
 
 static int	add_entry_file(t_files *v, const char *dir, const char *name)
 {
-	t_file f;
+	t_file	f;
 
 	f.name = ft_strdup(name);
 	if (!f.name)
@@ -29,6 +41,32 @@ static int	add_entry_file(t_files *v, const char *dir, const char *name)
 	return (0);
 }
 
+static int	read_entries(DIR *dir, const char *path, t_opts *opts, t_files *v)
+{
+	const struct dirent	*entry;
+
+	entry = readdir(dir);
+	while (entry)
+	{
+		if (entry->d_name[0] != '.' || opts->a)
+		{
+			if (add_entry_file(v, path, entry->d_name) == -1)
+				return (-1);
+		}
+		entry = readdir(dir);
+	}
+	return (0);
+}
+
+static int	is_subdir(const t_file *f)
+{
+	if (!S_ISDIR(f->st.st_mode))
+		return (0);
+	if (ft_strcmp(f->name, ".") == 0 || ft_strcmp(f->name, "..") == 0)
+		return (0);
+	return (1);
+}
+
 static int	files_recurse(t_files *v, t_opts *opts)
 {
 	size_t	i;
@@ -43,7 +81,7 @@ static int	files_recurse(t_files *v, t_opts *opts)
 			idx = v->len - 1 - i;
 		else
 			idx = i;
-		if (S_ISDIR(v->data[idx].st.st_mode) && ft_strcmp(v->data[idx].name, ".") != 0 && ft_strcmp(v->data[idx].name, "..") != 0)
+		if (is_subdir(&v->data[idx]))
 		{
 			if (list_dir(v->data[idx].path, opts, 0) != 0)
 				status = 1;
@@ -55,10 +93,9 @@ static int	files_recurse(t_files *v, t_opts *opts)
 
 int	list_dir(char *path, t_opts *opts, int first)
 {
-	DIR				*dir;
-	const struct dirent	*entry;
-	t_files			v;
-	int				status;
+	DIR		*dir;
+	t_files	v;
+	int		status;
 
 	dir = opendir(path);
 	if (!dir)
@@ -66,34 +103,16 @@ int	list_dir(char *path, t_opts *opts, int first)
 		err_open_dir(path);
 		return (-1);
 	}
-	if (opts->R)
-	{
-		if (!first)
-			printf("\n");
+	if (opts->recurse && !first)
+		printf("\n");
+	if (opts->recurse)
 		printf("%s:\n", path);
-	}
 	files_init(&v);
-	entry = readdir(dir);
-	while (entry)
-	{
-		if (entry->d_name[0] != '.' || opts->a)
-		{
-			if (add_entry_file(&v, path, entry->d_name) == -1)
-			{
-				closedir(dir);
-				files_free(&v);
-				return (-1);
-			}
-		}
-		entry = readdir(dir);
-	}
+	status = read_entries(dir, path, opts, &v);
 	closedir(dir);
-	files_sort(&v, opts);
-	if (opts->l)
-		printf("total %lu\n", files_total(&v));
-	files_print(&v, opts);
-	status = 0;
-	if (opts->R)
+	if (status == 0)
+		print_dir(&v, opts);
+	if (status == 0 && opts->recurse)
 		status = files_recurse(&v, opts);
 	files_free(&v);
 	return (status);

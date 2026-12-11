@@ -19,6 +19,8 @@ SRC = main.c \
 	sort.c \
 	print.c \
 	long.c \
+	widths.c \
+	mode.c \
 	path.c \
 	error.c
 
