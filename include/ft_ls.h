@@ -31,6 +31,8 @@ typedef struct s_widths
 	size_t	user;
 	size_t	group;
 	size_t	size;
+	size_t	major;
+	size_t	minor;
 }	t_widths;
 
 typedef struct s_opts

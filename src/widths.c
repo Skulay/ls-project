@@ -53,16 +53,25 @@ static void	max_update(size_t *max, size_t len)
 
 void	compute_widths(const t_files *v, t_widths *w)
 {
-	size_t	i;
+	const struct stat	*st;
+	size_t				i;
 
 	ft_bzero(w, sizeof(t_widths));
 	i = 0;
 	while (i < v->len)
 	{
-		max_update(&w->nlink, num_len(v->data[i].st.st_nlink));
-		max_update(&w->size, num_len(v->data[i].st.st_size));
-		max_update(&w->user, user_len(v->data[i].st.st_uid));
-		max_update(&w->group, group_len(v->data[i].st.st_gid));
+		st = &v->data[i].st;
+		max_update(&w->nlink, num_len(st->st_nlink));
+		max_update(&w->size, num_len(st->st_size));
+		max_update(&w->user, user_len(st->st_uid));
+		max_update(&w->group, group_len(st->st_gid));
+		if (S_ISCHR(st->st_mode) || S_ISBLK(st->st_mode))
+		{
+			max_update(&w->major, num_len(major(st->st_rdev)));
+			max_update(&w->minor, num_len(minor(st->st_rdev)));
+		}
 		i++;
 	}
+	if (w->minor > 0)
+		max_update(&w->size, w->major + 2 + w->minor);
 }
